@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baguio & Benguet Bus Tours</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Login / Signup Modal -->
+<div id="authModal" class="card-notifier">
+  <div class="card-content auth-card">
+    <h1 id="authTitle">Welcome Back</h1>
+    <p id="authSubtitle">Please log in to continue</p>
+
+    <form id="authForm">
+      <input type="text" id="nameField" placeholder="Full Name" hidden /> <!-- Only for signup -->
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p id="switchAuth" style="cursor:pointer; margin-top:10px; color:var(--accent-color);">
+      No account? Sign up now!
+    </p>
+
+    <label style="margin-top:8px; display:block; cursor:pointer;">
+      <input type="checkbox" id="rememberMe" style="margin-right:6px;">
+      Remember me next login
+    </label>
+  </div>
+</div>
+
+  <!-- Navbar -->
+ <nav>
+  <img src="(UPDATED)logo.png" alt="Baguio & Benguet Logo" class="nav-logo-img">
+  <div class="logo"> Jhamyle Baguio & Benguet Bus Tours</div>
+  <!-- ADD THIS WRAPPER -->
+  <div class="nav-container">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#story">City Story</a></li>
+      <li><a href="#tours">Tours</a></li>
+      <li><a href="#booking">Booking</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Settings now lives INSIDE navbar -->
+    <div class="settings-toggle" onclick="toggleSettingsDropdown()">⚙</div>
+
+<div class="menu-toggle">☰</div>
+</nav>
+
+  </div>
+  <div class="settings-dropdown" id="settingsDropdown">
+    <div class="settings-header">
+        <div class="header-top">
+            <h2>Settings</h2>
+            <span class="close-btn" onclick="toggleSettingsDropdown()">&times;</span>
+        </div>
+        <p class="header-sub">Customize your experience with Jhamyle Tours Baguio</p>
+    </div>
+
+    <div class="scrollable-content">
+        <div class="settings-section">
+            <h3 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                Appearance
+            </h3>
+            <div class="setting-row">
+                <div class="setting-text">
+                    <span class="setting-label">Dark Mode</span>
+                    <span class="setting-desc">Enable dark theme for better night viewing</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="settings-section">
+            <h3 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                Language & Region
+            </h3>
+            <div class="input-group">
+                <label>Language</label>
+                <select class="styled-select">
+                    <option>English</option>
+                    <option>Filipino</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Currency</label>
+                <select class="styled-select">
+                    <option>PHP (₱)</option>
+                    <option>USD ($)</option>
+                </select>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="settings-section">
+            <h3 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                Notifications
+            </h3>
+            <div class="setting-row">
+                <div class="setting-text">
+                    <span class="setting-label">Push Notifications</span>
+                    <span class="setting-desc">Get updates about your bookings</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="settings-section">
+            <h3 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                Help & Resources
+            </h3>
+            <ul class="resource-list">
+                <li><span><svg width="16" height="16" style="margin-right:8px; vertical-align:middle;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Help Center</span> <span>›</span></li>
+                <li><span><svg width="16" height="16" style="margin-right:8px; vertical-align:middle;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg> Benguet Travel Guide</span> <span>›</span></li>
+                <li><span><svg width="16" height="16" style="margin-right:8px; vertical-align:middle;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Contact Support</span> <span>›</span></li>
+                <li><span><svg width="16" height="16" style="margin-right:8px; vertical-align:middle;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> FAQs</span> <span>›</span></li>
+            </ul>
+        </div>
+
+        <div class="settings-footer">
+            <p style="font-weight:600; color:#444;">Jhamyle Tours Baguio</p>
+            <p>Version 1.0.0</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a> • <a href="#">Terms</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Explore Baguio & Benguet in Comfort</h1>
+    <p>Join our guided bus tours to discover the hidden gems of Baguio and nearby Benguet.</p>
+    <button id="bookNow">Book Now</button>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Us</h2>
+    <div class="about">
+        <img src="https://lh3.googleusercontent.com/a/ACg8ocKaK89b7BIWeo3hXfRTwFSNIIAQ75Cq8jClJZAHBlWZcZbcu58=s400-c" alt="Founder">
+        <div>
+            <h3>Our Founder</h3>
+            <p>Founded by Jhamyle Alykzander P. Malanum in 2020, our mission is to make Baguio and Benguet exploration accessible, safe, and fun.</p>
+            <p><strong>Mission:</strong> Unforgettable experiences connecting locals and tourists with the heart of the region.</p>
+        </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section id="story" class="story">
+    <h2>Story of Baguio & Benguet</h2>
+    <p>Baguio City is the summer capital of the Philippines, known for its parks, historic landmarks, and scenic views. Benguet offers lush mountains, strawberry farms, and cultural treasures.</p>
+    <p>---</p>
+    <p>How was Baguio City and Benguet Were Formed and Founded?</p>
+    <p>Benguet is one of the oldest inhabited areas in the Philippines. Long before the Spanish arrived, it was already home to Indigenous peoples, especially the Ibaloi and Kankanaey. They had their own communities, laws, farming systems, and culture. Benguet was known for gold mining, which attracted early traders and later the Spanish.</p>
+    <p>During the Spanish period, Benguet was difficult to control because of its mountainous terrain and strong resistance from the locals. The Spanish tried to establish political control and Christianity, but Indigenous traditions largely remained intact. Benguet was officially organized as a political province in 1908 during the American period.</p>
+    <p>Baguio City, on the other hand, started as a small Ibaloi settlement called Kafagway. It became important during the American occupation in the early 1900s. Because of its cool climate, the Americans chose it as a hill station—a place where government officials could escape the heat of the lowlands.</p>
+    <p>In 1900, the Americans began developing Baguio as a planned city, with Daniel Burnham designing its layout (parks, wide roads, and public spaces). Baguio was officially chartered as a city in 1909, earning the title “Summer Capital of the Philippines.”</p>
+  </section>
+
+  <!-- Tours Section -->
+  <section id="tours">
+    <h2>Our Tours</h2>
+
+    <div class="featured-label">⭐ Featured Destinations ⭐</div>
+
+    <!-- Baguio Tours -->
+    <h3>Baguio City Tours</h3>
+    <div class="tours">
+        <div class="tour-card">
+            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/7e/b0/b9/photo4jpg.jpg?w=900&h=500&s=1" alt="Burnham Park">
+            <div class="content"><h3>Burnham Park</h3><p>Relax at the city's central park and enjoy boating or biking.</p><span>₱0(FREE)</span></div>
+        </div>
+        <div class="tour-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Mines_View_Park%2C_Baguio_City.jpg" alt="Mines View Park">
+            <div class="content"><h3>Mines View Park</h3><p>View the old mining town and panoramic mountains.</p><span>₱10/Regular, ₱5/Children</span></div>
+        </div>
+        <div class="tour-card">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQqk6j0BCWKUwvffqkVIQbQ10DkZPnpc6qmoe0SyDyOofzB4V_KC7Sc-BTt4wy46UivkSUSZ82qAKdW48MoY_jQGHkaVfdL2FTwKTVcUgkbFpxEx3eAHxt8obVQp_dfu7nrKIQgBB7hCw/s1600/the+mansion.jpg" alt="The Mansion Baguio">
+            <div class="content"><h3>The Mansion</h3><p>Historical residence and picturesque gardens.</p><span>₱0(FREE)</span></div>
+        </div>
+    </div>
+    <div class="load-more-container">
+      <button class="btn load-more-btn" id="loadMoreBaguio" onclick="window.location.href='Baguio City.html'">
+        Load More <span class="down-arrow">↓</span>
+      </button>
+      <div class="tour-card hidden baguio-extra"></div>
+    </div>
+
+    <!-- Benguet Tours -->
+    <h3>Benguet Tours</h3>
+    <div class="featured-label">⭐ Featured Destinations ⭐</div>
+    <div class="tours">
+        <div class="tour-card">
+            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/fa/89/bf/strawberry-farm.jpg?w=1200&h=-1&s=1" alt="La Trinidad Strawberry Farm">
+            <div class="content"><h3>La Trinidad Strawberry Farm</h3><p>Pick strawberries and enjoy the scenic farm.</p><span>₱0(FREE)</span></div>
+        </div>
+        <div class="tour-card">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqaylZ2D2YhSTI6CtxhJadKt8FfYB3Qb3ypnyE5IBmjAKO7k4nMIIRfwQUVhxJdmCZFCRHBfAk7QcKhyphenhyphen3UbVbj3AUUbhfvXlRagaugw2SQVzCENMVe5Yx-7K35vYocDsXbi_ra_uR2ZtMV/s1600/20120224-BAGUIO-D80-0052%255B3%255D.jpg" alt="Bell Church Benguet">
+            <div class="content"><h3>Bell Church</h3><p>Explore the beautiful Chinese-inspired temple.</p><span>₱20/Regular, ₱0(FREE) for Children</span></div>
+        </div>
+        <div class="tour-card">
+            <img src="https://triptheislands.com/wp-content/uploads/2015/05/11.png" alt="Atok Benguet">
+            <div class="content"><h3>Mount Kalugong</h3><p>Hike to breathtaking views and rock formations.</p><span>₱250/Regular, ₱100/Children</span></div>
+        </div>
+    </div>
+    <div class="load-more-container">
+      <button class="btn load-more-btn" id="loadMoreBenguet">
+        Load More <span class="down-arrow">↓</span>
+      </button>
+      <div class="tour-card hidden benguet-extra"></div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="booking">
+    <h2>Book Your Tour</h2>
+    <form>
+        <select required>
+            <option value="">Select Tour</option>
+            <option value="baguio">Baguio City Tour</option>
+            <option value="benguet">Benguet Tour</option>
+        </select>
+        <input type="date" required>
+        <input type="number" placeholder="Number of Passengers" min="1" required>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <button type="submit">Submit Booking</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>Baguio & Benguet Bus Tours © 2026</p>
+    
+    <div class="social-links">
+        <span>Follow us on:</span>
+        <a href="https://www.facebook.com/jha.hrz" target="_blank">Facebook</a> |
+        <a href="https://www.instagram.com/jha_hrz/" target="_blank">Instagram</a> |
+        <a href="https://www.threads.com/@jha_hrz?invite=0" target="_blank">Threads</a> |
+        <a href="https://m.youtube.com/channel/UCYBseOh6Rl1-GH2d-gHHiEw" target="_blank">YouTube</a> |
+        <a href="https://www.tiktok.com/@jham_hrz?_r=1&_t=ZS-93qY50jayDF" target="_blank">TikTok</a>
+    </div>
+
+    <p>Email: info@baguietbus.com | Phone: +63 912 345 6789</p>
+</footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
